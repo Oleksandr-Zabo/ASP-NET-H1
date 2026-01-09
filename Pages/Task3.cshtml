@@ -1,0 +1,53 @@
+﻿@page
+@model ASP_NET_H1.Pages.Task3Model
+@{
+}
+
+<style>
+    h1 {
+        color: #333;
+        font-family: Arial, sans-serif;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        color: #666;
+        font-family: Arial, sans-serif;
+        font-weight: normal;
+        margin-top: 5px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        color: #444;
+    }
+
+    .star-filled {
+        color: #ffc107;
+        font-size: 24px;
+    }
+
+    .star-empty {
+        color: #ddd;
+        font-size: 24px;
+    }
+</style>
+
+<h1>@Model.Name</h1>
+<h2>@Model.Description</h2>
+<p>
+    Rates: 
+    @for (int i = 1; i <= 5; i++)
+    {
+        if (i <= Model.rates)
+        {
+            <span class="star-filled">★</span>
+        }
+        else
+        {
+            <span class="star-empty">★</span>
+        }
+    }
+</p>

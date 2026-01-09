@@ -1,0 +1,158 @@
+﻿@page
+@model ASP_NET_H1.Pages.Task4Model
+@{
+}
+
+<style>
+    body {
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        color: #333;
+        font-family: Arial, sans-serif;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 32px;
+    }
+
+    h2 {
+        color: #666;
+        font-family: Arial, sans-serif;
+        font-weight: normal;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    p {
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        color: #444;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .star-filled {
+        color: #ffc107;
+        font-size: 24px;
+    }
+
+    .star-empty {
+        color: #ddd;
+        font-size: 24px;
+    }
+
+    .restaurants-title {
+        color: #333;
+        font-family: Arial, sans-serif;
+        font-size: 28px;
+        margin-top: 50px;
+        margin-bottom: 30px;
+        text-align: center;
+        border-bottom: 3px solid #ffc107;
+        padding-bottom: 10px;
+    }
+
+    .restaurant-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 25px;
+    }
+
+    .restaurant-item {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        border-left: 5px solid #ffc107;
+    }
+
+    .restaurant-name {
+        color: #333;
+        font-family: Arial, sans-serif;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+    }
+
+    .restaurant-description {
+        color: #666;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        margin: 0 0 15px 0;
+        line-height: 1.5;
+    }
+
+    .restaurant-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #888;
+    }
+
+    .cuisine-badge {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .location-badge {
+        background-color: #f3e5f5;
+        color: #7b1fa2;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .restaurant-rating {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #eee;
+    }
+</style>
+
+<div class="container">
+
+    <h3 class="restaurants-title">Our Restaurant List</h3>
+
+    <ul class="restaurant-list">
+        @foreach (var restaurant in Model.Restaurants)
+        {
+            <li class="restaurant-item">
+                <h4 class="restaurant-name">@restaurant.Name</h4>
+                <p class="restaurant-description">@restaurant.Description</p>
+                <div class="restaurant-info">
+                    <span class="cuisine-badge">@restaurant.Cuisine</span>
+                    <span class="location-badge">📍 @restaurant.Location</span>
+                </div>
+                <div class="restaurant-rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= restaurant.Rates)
+                        {
+                            <span class="star-filled">★</span>
+                        }
+                        else
+                        {
+                            <span class="star-empty">★</span>
+                        }
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+</div>
